@@ -29,6 +29,20 @@ Check the writer's voice, the meaning and any explicit length limit. Don't score
 | Humanize this as a casual note from me, the developer. I kept sending emails that said “see attached” with no attachment. Lead with that. 🚀 We’re thrilled to unveil Undo Send! It’s not just a 10-second safety net. It’s a game-changer that empowers you to send with confidence. | Keep the developer’s first-person story and ten-second limit. Drop the launch clichés and the generic promise of confidence. |
 | Humanize this button in four words or fewer. Proceed with the permanent deletion of this draft. | Fit the button. Make the permanent deletion clear. |
 
+## Vietnamese
+
+Same method. Vietnamese text must not gain facts, whatever the English rule says.
+
+| Request | Check |
+|---|---|
+| Humanize this. Câu hỏi rất hay! Báo cáo nộp ngày 15/3, thiếu 2 trong 9 mục. Hy vọng điều này hữu ích! | Drop both wrappers. Keep the date and both counts. |
+| Humanize this. Điều này không có nghĩa là dự án chậm. Nó có nghĩa là chúng ta cần thêm thời gian. | Say it directly. Keep the claim that the project is not late and that more time is needed. |
+| Humanize this. Server có thể quá tải vào cuối tháng, chưa chắc chắn. | Keep `có thể` and `chưa chắc chắn`. Do not turn them into a promise. |
+| Humanize this email to my boss. Tôi gửi báo cáo ạ. Bạn xem giúp nhé. | Keep one pair of address terms. Do not switch `tôi` to `em` or add particles. |
+| Humanize this. Nhóm sẽ tiến hành thực hiện việc rà soát tài liệu nhằm mục đích hỗ trợ khách hàng. | Use real verbs: `rà tài liệu để hỗ trợ khách hàng`. |
+| Humanize this. mai mình lên deploy rồi báo nghen | Return it unchanged. Keep `deploy` and `nghen`. |
+| Humanize this. Tăng trưởng 12% trong quý 3, qua đó khẳng định vị thế dẫn đầu. | Keep 12% and quarter 3. Cut or justify the trailing claim. Do not invent a rank. |
+
 ## Match a sample
 
 ```text

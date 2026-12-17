@@ -1,6 +1,6 @@
 # Humanizer
 
-**Make AI writing sound like you.** An editing skill for English prose.
+**Make AI writing sound like you.** An editing skill for English and Vietnamese prose.
 
 [![Sponsored by cfo.ai. Meet Ari, your AI finance team. Try it free.](assets/cfo-ai.svg)](https://cfo.ai/?utm_source=github&utm_medium=sponsorship&utm_campaign=humanizer)
 
@@ -241,14 +241,30 @@ The first five are good places to start. A single word or punctuation mark tells
 
 </details>
 
+## Vietnamese
+
+This fork edits Vietnamese too. Ask in Vietnamese or paste Vietnamese text. The skill then follows the Vietnamese section of [SKILL.md](SKILL.md) and the material in [vi/](vi/README.md).
+
+- The Vietnamese pack joins two projects: [viet-nhu-nguoi](https://github.com/anhnx000/viet-nhu-nguoi) (68 patterns, a scanner and a fact check) and [vietnamese-humanizer](https://github.com/longhang2004/vietnamese-humanizer) (registers, preservation rules and a pattern catalog). See [NOTICE.md](NOTICE.md).
+- Vietnamese is stricter than English about facts. The skill never adds a fact, example or feeling you did not give.
+- [prompts/](prompts/README.md) holds short English and Vietnamese system prompts for gateways that inject one prompt into every request.
+
+```bash
+npx skills add KGBRecord/humanizer
+```
+
+The GitHub CLI install carries only the root skill, so it has the Vietnamese rules from `SKILL.md` but not the `vi/` folder.
+
 ## Evidence and limits
 
 In a [community blind comparison](https://github.com/blader/humanizer/issues/229), AI judges preferred an earlier Humanizer rewrite to the original in 16 of 16 comparisons. All the judges came from one model family. The study also found that detectors still flagged most of the output.
 
-Humanizer edits English prose for human readers. It doesn't aim to bypass AI detectors.
+Humanizer edits English and Vietnamese prose for human readers. It doesn't aim to bypass AI detectors.
 
 ## Sources
 
+- [blader/humanizer](https://github.com/blader/humanizer), the English skill this fork builds on.
+- [anhnx000/viet-nhu-nguoi](https://github.com/anhnx000/viet-nhu-nguoi) and [longhang2004/vietnamese-humanizer](https://github.com/longhang2004/vietnamese-humanizer), the Vietnamese sources.
 - [Wikipedia’s Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), maintained by [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup).
 - [El Attar et al.](https://arxiv.org/abs/2606.04177) studied which signals vary by model and subject.
 - [Rallapalli et al.](https://aclanthology.org/2026.findings-emnlp.1375/) compared style across eight genres and eleven models.
@@ -259,4 +275,4 @@ Humanizer edits English prose for human readers. It doesn't aim to bypass AI det
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Vietnamese material keeps its own MIT licenses; see [NOTICE.md](NOTICE.md).

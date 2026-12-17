@@ -4,15 +4,15 @@ description: |
   Rewrite AI-sounding text so it reads like the writer without changing what it says.
   Use when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line
   closers, staged openers, forced triads, dashes everywhere, inflated claims, sales
-  language, stock AI words, bold labels, or filler.
+  language, stock AI words, bold labels, or filler. Works on English and Vietnamese.
 license: MIT
 metadata:
-  version: "5.0.0"
+  version: "5.1.0"
 ---
 
 # Humanizer
 
-Rewrite English prose so it sounds like the person who wrote it. Keep what they mean. Judge each edit by what it does for the reader. Unless the user or format sets a length, there's no word count to aim for.
+Rewrite English or Vietnamese prose so it sounds like the person who wrote it. For Vietnamese, follow the Vietnamese section. Keep what they mean. Judge each edit by what it does for the reader. Unless the user or format sets a length, there's no word count to aim for.
 
 ## Start with the reader
 
@@ -88,6 +88,23 @@ Follow the user's requested format. When a rewrite needs no changes, return the 
 Read each current file from disk in full, even if you wrote it earlier. Read long files in chunks until you've covered every section. Edit only prose. Preserve code blocks, inline code, commands, paths, YAML metadata, data and link targets.
 
 Write only the final prose changes. Report the number of sections reviewed and name any you couldn't cover. If no changes are needed, leave the file untouched.
+
+## Vietnamese
+
+When the text is Vietnamese, edit it as Vietnamese. The English word lists do not carry over. The 26 patterns still apply in spirit, and Vietnamese adds tells of its own.
+
+These rules replace or add to the English ones:
+
+- Never add facts, examples or feelings the writer did not give. This is stricter than step 2 above. Keep names, numbers, dates, negations and hedges: `có thể` stays `có thể`, `chưa` stays `chưa`.
+- Keep one pair of address terms (tôi/bạn, em/anh, mình/bạn) from start to end. Don't change `tôi` to `em`. Don't sprinkle `ạ`, `nhé` or `nha` as seasoning. Keep regional particles such as `nghen`, `lận`, `rứa`.
+- Cut chatbot wrappers: `Câu hỏi rất hay!`, `Hy vọng điều này hữu ích`, `Nếu bạn cần thêm thông tin, đừng ngần ngại...`, `Bạn có muốn mình...?`.
+- Cut staged openers and labels: `Hãy cùng tìm hiểu`, `Thành thật mà nói`, `Nói gọn thì`, `Nói cho thật:`. Remove the move, not only the phrase (§4).
+- Cut fake contrast: `không chỉ... mà còn`, `không phải X mà là Y`, `Điều này không có nghĩa là...` (§1).
+- Fix translationese: `được... bởi`, `Điều này` or `Nó` opening many sentences, stacks of `việc`, `sự`, `một cách`, `tiến hành`, `nhằm mục đích`, `bạn` and `của bạn` copied from `you` and `your`, an English gloss in brackets after a common word. Keep English terms the trade uses (`deploy`, `PR`, `prompt`).
+- Watch stock phrases: `đóng vai trò quan trọng`, `không thể phủ nhận`, `bức tranh toàn cảnh`, `hành trình`, `nâng tầm`, `trong bối cảnh hiện nay`, `kỷ nguyên số`, `góp phần`, `mang lại giá trị`, `đa dạng và phong phú`, and the chain `Bên cạnh đó`, `Ngoài ra`, `Hơn nữa` (§12, §15).
+- Leave a casual message alone when it already reads naturally.
+
+For more depth, open `vi/README.md` when it exists. The GitHub CLI copy does not include that folder. Never say the result beats an AI detector.
 
 ## A. Staging instead of stating
 

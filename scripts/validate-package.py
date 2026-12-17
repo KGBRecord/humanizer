@@ -165,4 +165,40 @@ skill_words = len(SKILL.split())
 if skill_words > 5500:
     raise SystemExit(f"Keep SKILL.md at 5,500 words or fewer; it has {skill_words}")
 
+# The Vietnamese pack keeps each upstream license. The gateway prompts are sent on
+# every request, so they get a word budget and a start marker consumers rely on.
+VIETNAMESE_FILES = (
+    "NOTICE.md",
+    "vi/README.md",
+    "vi/viet-nhu-nguoi/CORE.md",
+    "vi/viet-nhu-nguoi/LICENSE",
+    "vi/viet-nhu-nguoi/LICENSE-humanizer",
+    "vi/humanizer-vi/CORE.md",
+    "vi/humanizer-vi/LICENSE",
+)
+missing_files = [name for name in VIETNAMESE_FILES if not (ROOT / name).is_file()]
+if missing_files:
+    raise SystemExit(f"Add the Vietnamese pack files: {missing_files}")
+if "\n## Vietnamese\n" not in SKILL or "vi/README.md" not in SKILL:
+    raise SystemExit("Keep the Vietnamese section in SKILL.md and point it at vi/README.md")
+
+PROMPT_WORD_CAP = 500
+PROMPT_START = {
+    "en-lite": "Humanizer:",
+    "en-full": "Humanizer:",
+    "vi-lite": "Humanizer tiếng Việt:",
+    "vi-full": "Humanizer tiếng Việt:",
+}
+for prompt_name, start in PROMPT_START.items():
+    prompt = read_package_file(ROOT / "prompts" / f"{prompt_name}.txt")
+    if not prompt.startswith(start):
+        raise SystemExit(f"Start prompts/{prompt_name}.txt with {start!r}")
+    if "\n" in prompt.strip():
+        raise SystemExit(f"Keep prompts/{prompt_name}.txt to one paragraph")
+    if len(prompt.split()) > PROMPT_WORD_CAP:
+        raise SystemExit(
+            f"Keep prompts/{prompt_name}.txt at {PROMPT_WORD_CAP} words or fewer; "
+            f"it has {len(prompt.split())}"
+        )
+
 print(f"Humanizer package v{skill_version} is valid")
