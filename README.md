@@ -1,32 +1,32 @@
 # Humanizer
 
-**Make AI writing sound like you.** An editing skill for English and Vietnamese prose.
+**Make AI writing sound like you, in English and Vietnamese.**
 
-> **Fork.** This is the [KGBRecord](https://github.com/KGBRecord/humanizer) fork of [blader/humanizer](https://github.com/blader/humanizer). It adds Vietnamese ([details](#vietnamese)). English behavior is upstream's. [![Upstream stars](https://img.shields.io/github/stars/blader/humanizer?style=flat&label=upstream%20stars)](https://github.com/blader/humanizer)
-
-![Before: 🚀 We’re thrilled to unveil Undo Send! It’s not just a 10-second safety net. It’s a game-changer that empowers you to send with confidence. After: I kept sending emails that said “see attached” with nothing attached, so I built Undo Send. It gives you 10 seconds to take an email back.](assets/undo-send.svg)
+Humanizer is one agent skill that rewrites AI-sounding text so it reads like the person who wrote it, without changing what it says. This repo joins three projects into one install: an English skill and two Vietnamese ones.
 
 ```bash
 npx skills add KGBRecord/humanizer
 ```
 
-[Claude Code](#claude-code) · [Codex](#codex) · [Cursor](#cursor) · [Claude Desktop](#claudeai-and-claude-desktop) · [More ways to install](#installation)
+[Examples](#examples) · [Use it](#use-it) · [Vietnamese](#vietnamese) · [Install](#install) · [What is in this repo](#what-is-in-this-repo) · [Gateway prompts](#gateway-prompts) · [The 26 patterns](#the-26-patterns) · [Limits](#evidence-and-limits)
 
 **No terminal?** [Open the prompt](SKILL.md), copy it into your chat and paste your draft underneath.
 
-## Try it
+## Where it comes from
 
-Give your agent a draft and a little context about who’s writing. Here’s the prompt that produced the example above with Claude Sonnet 5.5.
+| Part | Project | Version | License |
+|---|---|---|---|
+| English skill, packaging (`SKILL.md`) | [blader/humanizer](https://github.com/blader/humanizer) | 5.0.0 | MIT, Siqi Chen |
+| Vietnamese patterns, modes, scanner, fact check (`vi/viet-nhu-nguoi/`) | [anhnx000/viet-nhu-nguoi](https://github.com/anhnx000/viet-nhu-nguoi) | 2.28.1, commit `7a1c2fe` | MIT, anhnx000 |
+| Vietnamese guides, preservation rules, pattern catalog (`vi/humanizer-vi/`) | [longhang2004/vietnamese-humanizer](https://github.com/longhang2004/vietnamese-humanizer) | 0.8.0, commit `1e01e71` | MIT, Vietnamese Writing Skills contributors |
 
-```text
-Humanize this as a casual note from me, the developer. I kept sending
-emails that said “see attached” with no attachment. Lead with that.
+This repo is a fork of `blader/humanizer`. English behavior is upstream's. The Vietnamese files are copied unchanged. [NOTICE.md](NOTICE.md) lists every change and keeps each license.
 
-🚀 We’re thrilled to unveil Undo Send! It’s not just a 10-second safety net.
-It’s a game-changer that empowers you to send with confidence.
-```
+## Examples
 
-## What changes
+![Before: 🚀 We’re thrilled to unveil Undo Send! It’s not just a 10-second safety net. It’s a game-changer that empowers you to send with confidence. After: I kept sending emails that said “see attached” with nothing attached, so I built Undo Send. It gives you 10 seconds to take an email back.](assets/undo-send.svg)
+
+### English
 
 A customer waiting on a refund wants to know when the money will show up. A friend watering your tomatoes probably knows how you talk. Humanizer edits for the person on the other end.
 
@@ -42,23 +42,40 @@ And sometimes the original says it best.
 
 > I’m glad we moved. I still miss the stupid radiator.
 
-Humanizer checks [26 writing patterns](#the-26-patterns) drawn from Wikipedia’s [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) and real edits. [Star the original Humanizer](https://github.com/blader/humanizer) to keep the examples handy.
+### Vietnamese
 
-## Match your voice
-
-The rain is coming down, the wedding starts in an hour and you need to text the guests. Your draft sounds like it came from the venue.
-
-> We regret to inform you that the outdoor wedding ceremony will take place indoors due to heavy rain. The original start time of 4 pm remains unchanged.
-
-Here's what happens when you give Humanizer three different writing samples.
-
-| Writing sample | Text to the guests |
+| Draft | Rewrite |
 |---|---|
-| For the record, I voted for the blue one. The green one is growing on me. | For the record, the wedding ceremony is still at 4 pm. It's moving indoors because of the heavy rain. |
-| bring a fork. or don't. i have, conservatively, a thousand forks. | sorry, it's raining hard, so the wedding's moving indoors. still 4 pm. |
-| I’m so glad you’re coming all this way. I can’t wait to hug you. | We have to move the wedding ceremony indoors because of the heavy rain, and I’m so sorry. It’s still at 4 pm. I can’t wait to see you. |
+| Đây không chỉ là một bản cập nhật, mà là một cuộc cách mạng trong cách đội ngũ làm việc. | Bản cập nhật này đổi cách đội duyệt code: review giờ chạy song song thay vì tuần tự. |
+| Câu hỏi rất hay! Dưới đây là tổng quan về Cách mạng Pháp. Cách mạng bắt đầu năm 1789 khi khủng hoảng tài chính và thiếu lương thực gây bất ổn. Hy vọng điều này hữu ích! | Cách mạng Pháp bắt đầu năm 1789 khi khủng hoảng tài chính và thiếu lương thực gây bất ổn. |
+| Việc áp dụng AI một cách hiệu quả giúp cho việc quản lý dự án trở nên dễ dàng hơn. | Dùng AI đúng chỗ thì quản lý dự án dễ hơn. |
+| Nhóm sẽ tiến hành thực hiện việc rà soát tài liệu nhằm mục đích đưa ra sự hỗ trợ cho khách hàng. | Nhóm sẽ rà tài liệu để hỗ trợ khách hàng. |
 
-Try two or three paragraphs of your own writing in the same genre as your draft.
+The Vietnamese pairs come from [viet-nhu-nguoi](https://github.com/anhnx000/viet-nhu-nguoi).
+
+## Use it
+
+Give your agent a draft and a little context about who is writing.
+
+```text
+Humanize this as a casual note from me, the developer. I kept sending
+emails that said “see attached” with no attachment. Lead with that.
+
+🚀 We’re thrilled to unveil Undo Send! It’s not just a 10-second safety net.
+It’s a game-changer that empowers you to send with confidence.
+```
+
+| What you want | What to ask |
+|---|---|
+| Just the rewrite | `Humanize this:` followed by the text |
+| The rewrite and a short explanation | `Humanize this and show the edits.` |
+| Feedback only | `Review this for AI writing patterns. Don't rewrite it.` In Vietnamese: `Chỉ nhận xét` or `soi giọng AI` |
+| A file edit | `Humanize the prose in docs/launch-post.md.` |
+| Your own voice | Add two or three paragraphs you wrote in the same genre (below) |
+
+You can also use `/humanizer` in clients that support skill shortcuts. Ask in the language of your text. When editing files, Humanizer reads each one in full, preserves code, data, metadata and link targets, and reports how much it covered.
+
+To write in your own voice, give it a sample. The sample guides rhythm, punctuation and word choice. The draft supplies the story.
 
 ```text
 Humanize this in my voice.
@@ -70,55 +87,40 @@ Draft:
 [paste the text to edit]
 ```
 
-The sample guides rhythm, punctuation and word choice. The draft supplies the story.
-
-## Usage
-
-| What you want | What to ask |
-|---|---|
-| Just the rewrite | `Humanize this:` followed by the text |
-| The rewrite and a short explanation | `Humanize this and show the edits.` |
-| Feedback only | `Review this for AI writing patterns. Don't rewrite it.` |
-| A file edit | `Humanize the prose in docs/launch-post.md.` |
-
-You can also use `/humanizer` in clients that support skill shortcuts. When editing files, Humanizer reads each one in full, preserves code, data, metadata and link targets, and reports how much it covered.
-
-In English, Humanizer can add a specific fact even when it’s absent from your draft. Check new details before you publish. If you need a strict copyedit, ask it to use only the facts you supplied. In Vietnamese it never adds facts.
+Humanizer starts by asking who is reading. The same update about a faster export reads differently for release notes (“Exporting a 2 GB file now takes 11 minutes, down from 14.”) and for a personal essay (“The export dropped from 14 minutes to 11. On Tuesday I used those three minutes to ring my dad back. He was still at the post office.”). If that call was in your draft, it belongs in the essay.
 
 ## Vietnamese
 
-Ask in Vietnamese or paste Vietnamese text. Humanizer then follows the Vietnamese section of [SKILL.md](SKILL.md) and the pack in [vi/](vi/README.md). The commands in [Usage](#usage) work the same way.
+Paste Vietnamese text or ask in Vietnamese. Humanizer then edits it as Vietnamese. The English word lists do not carry over.
 
-| Draft | Rewrite |
-|---|---|
-| Đây không chỉ là một bản cập nhật, mà là một cuộc cách mạng trong cách đội ngũ làm việc. | Bản cập nhật này đổi cách đội duyệt code: review giờ chạy song song thay vì tuần tự. |
-| Câu hỏi rất hay! Dưới đây là tổng quan về Cách mạng Pháp. Cách mạng bắt đầu năm 1789 khi khủng hoảng tài chính và thiếu lương thực gây bất ổn. Hy vọng điều này hữu ích! | Cách mạng Pháp bắt đầu năm 1789 khi khủng hoảng tài chính và thiếu lương thực gây bất ổn. |
-| Việc áp dụng AI một cách hiệu quả giúp cho việc quản lý dự án trở nên dễ dàng hơn. | Dùng AI đúng chỗ thì quản lý dự án dễ hơn. |
-| Nhóm sẽ tiến hành thực hiện việc rà soát tài liệu nhằm mục đích đưa ra sự hỗ trợ cho khách hàng. | Nhóm sẽ rà tài liệu để hỗ trợ khách hàng. |
+| | English | Vietnamese |
+|---|---|---|
+| Patterns | 26, in [SKILL.md](SKILL.md) | 68 in [viet-nhu-nguoi](vi/viet-nhu-nguoi/references/patterns.md), plus a 22-entry catalog in [humanizer-vi](vi/humanizer-vi/patterns/humanizer.yml) |
+| Adding facts | May add a true detail the draft lacks | Never adds a fact, example or feeling you did not give |
+| Kept exactly | Quotes, claims, numbers, dates, hedges | The same, plus negations: `có thể` stays `có thể`, `chưa` stays `chưa` |
+| Address terms | Not an issue | One pair from start to end. No `tôi` to `em`, no `ạ`, `nhé` or `nha` as seasoning |
+| Casual messages | Left alone when they read well | The same |
+| Extra tells | | Translationese (`được... bởi`, stacks of `việc` and `sự`), English glosses in brackets, borrowed `bạn` and `của bạn` |
+| Guides by kind of writing | | Office, business, marketing, technical, social, plain, chat, slides, speech |
 
-The pairs come from [viet-nhu-nguoi](https://github.com/anhnx000/viet-nhu-nguoi), which is where the Vietnamese patterns start.
+The two sources disagree on one thing: the English skill allows adding a true detail, and both Vietnamese projects forbid it. Vietnamese follows the stricter rule. [vi/README.md](vi/README.md) says which file to open for each kind of request, maps each English pattern to its Vietnamese one, and lists every other disagreement.
 
-What is different from English:
+### Scan and compare
 
-- It never adds a fact, example or feeling you did not give. Names, numbers, dates, negations and hedges stay (`có thể` stays `có thể`).
-- It keeps one pair of address terms from start to end and does not add `ạ`, `nhé` or `nha`.
-- It cuts chatbot wrappers, staged openers, fake contrasts and translationese. It leaves a casual message alone when it already reads well.
-- Vietnamese has 68 patterns, not 26. [vi/README.md](vi/README.md) maps the English ones to them and says which file to open for each kind of request.
+Two scripts from viet-nhu-nguoi work on Vietnamese or English files. Run them from the repo root.
 
-What is in this fork:
+```bash
+python3 -I vi/viet-nhu-nguoi/scripts/scan.py draft.md
+python3 -I vi/viet-nhu-nguoi/scripts/check_facts.py original.md edited.md
+```
 
-- [viet-nhu-nguoi](https://github.com/anhnx000/viet-nhu-nguoi): 68 patterns, a scanner (`scan.py`) and a fact check (`check_facts.py`).
-- [vietnamese-humanizer](https://github.com/longhang2004/vietnamese-humanizer): one guide per kind of writing, preservation rules and a pattern catalog.
-- [prompts/](prompts/README.md): short English and Vietnamese system prompts for gateways that add one prompt to every request.
-- [NOTICE.md](NOTICE.md): sources, commits and licenses.
+`scan.py` counts surface tells and prints a score. The score measures a habit of writing by template, not the chance that an AI wrote the text. Add `--max N` to exit with code 1 above a score, or `--json` for machine output. `check_facts.py` reports numbers, dates and other facts that were lost or added between two versions, and exits with code 1 when they differ.
 
-Limits:
+## Install
 
-- Nobody has measured the Vietnamese rules in this fork. They come from the two projects above, and this fork has not run their benchmarks.
-- Vietnamese typed without accents may not be recognized as Vietnamese by tools that detect the language.
-- The GitHub CLI install carries only the root skill. It has the Vietnamese rules from `SKILL.md` but not the `vi/` folder.
-
-## Installation
+```bash
+npx skills add KGBRecord/humanizer
+```
 
 ### Claude Code
 
@@ -135,9 +137,7 @@ The plugin requires Claude Code 2.1.142 or newer. On older versions, run `npx sk
 npx skills add KGBRecord/humanizer --global --agent codex
 ```
 
-### Install as an agent plugin
-
-For the Codex marketplace, use these commands instead of the standalone skill install.
+To use the Codex marketplace instead of the standalone skill:
 
 ```bash
 codex plugin marketplace add KGBRecord/humanizer
@@ -157,7 +157,7 @@ gh skill preview KGBRecord/humanizer humanizer
 gh skill install KGBRecord/humanizer humanizer
 ```
 
-This fork has no tagged releases, so GitHub CLI installs the default branch. Pin a tag or commit with `--pin`. Add `--scope user` to install across projects.
+This repo has no tagged releases, so GitHub CLI installs the default branch. Pin a tag or commit with `--pin`. Add `--scope user` to install across projects.
 
 ### pi
 
@@ -177,25 +177,48 @@ Add `-l` for the current project. Run `pi update --extensions` for updates.
 npx skills add KGBRecord/humanizer --global --agent '*'
 ```
 
-This installs Humanizer for every agent the Skills CLI supports, including Gemini CLI, GitHub Copilot and Windsurf. Omit `--global` to install in the current project. You can also copy [SKILL.md](SKILL.md) into your agent’s skill folder.
+This installs Humanizer for every agent the Skills CLI supports. Omit `--global` to install in the current project. You can also copy [SKILL.md](SKILL.md) into your agent’s skill folder.
 
-## How it works
+### What each install includes
 
-Humanizer starts by asking who’s reading. Take the same update about a faster export.
+The GitHub CLI install and the ZIP carry only the root skill. They include the Vietnamese rules from `SKILL.md` but not the `vi/` folder. The other installs take the whole repo, so the scripts and guides are there too.
 
-**For the release notes**
+## What is in this repo
 
-> Exporting a 2 GB file now takes 11 minutes, down from 14.
+| Path | What it is |
+|---|---|
+| [SKILL.md](SKILL.md) | The skill. Editing steps, the 26 English patterns and the Vietnamese section. About 4,000 words; the validator caps it at 5,500 |
+| `skills/humanizer/SKILL.md` | A byte-for-byte copy for GitHub CLI |
+| [vi/](vi/README.md) | The Vietnamese pack: routing table, English-to-Vietnamese pattern map, and the two vendored projects |
+| `vi/viet-nhu-nguoi/` | 68 patterns, modes for drafting, editing, chat, slides and speech, `scan.py`, `check_facts.py` |
+| `vi/humanizer-vi/` | Guides by kind of writing, preservation rules, review template, pattern catalog |
+| [prompts/](prompts/README.md) | Four short system prompts for gateways |
+| [NOTICE.md](NOTICE.md) | Sources, commits, licenses and what changed |
+| [tests/edits.md](tests/edits.md) | Manual checks for edits, English and Vietnamese |
+| `scripts/validate-package.py` | Package checks |
+| `.claude-plugin/`, `.cursor-plugin/`, `.codex-plugin/`, `agents/`, `package.json` | Plugin and package manifests |
+| [AGENTS.md](AGENTS.md) | Rules for changing the repo |
 
-**For a personal essay**
+## Gateway prompts
 
-> The export dropped from 14 minutes to 11. On Tuesday I used those three minutes to ring my dad back. He was still at the post office.
+A skill loads on demand. Some tools, such as an LLM gateway, instead add one fixed prompt to every request. [prompts/](prompts/README.md) has short versions for that use.
 
-If that call was in your draft, it belongs in the essay. Humanizer looks for details worth keeping, places where the reader needs more context and sentences that sound out of character. It reads the result back against the original before returning it.
+| File | Language | Level | Words |
+|---|---|---|---|
+| `en-lite.txt` | English | The five strongest tells and chatbot filler | 96 |
+| `en-full.txt` | English | All pattern families | 236 |
+| `vi-lite.txt` | Vietnamese | Chatbot filler, staged openers, fake contrasts, empty closers | 157 |
+| `vi-full.txt` | Vietnamese | Adds rhythm, inflation, translationese, formatting and address terms | 463 |
+
+Pick the file by the language of the user’s latest message. Each prompt is one paragraph of 500 words or fewer, because it costs tokens on every request. The Vietnamese prompts never tell the model to add facts.
+
+[KGBRecord/9router](https://github.com/KGBRecord/9router) uses them. It copies the files into its source with `npm run humanizer:sync` and never fetches them at run time.
 
 ## The 26 patterns
 
 The first five are good places to start. A single word or punctuation mark tells you little about who wrote a sentence. The examples below illustrate edits, with full instructions and exceptions in [SKILL.md](SKILL.md).
+
+These are the English patterns. Vietnamese has 68; [vi/README.md](vi/README.md) maps each English pattern to its Vietnamese one.
 
 ### A. Staging instead of stating
 
@@ -274,14 +297,30 @@ The first five are good places to start. A single word or punctuation mark tells
 
 ## Evidence and limits
 
-In a [community blind comparison](https://github.com/blader/humanizer/issues/229) of upstream Humanizer on English text, AI judges preferred an earlier rewrite to the original in 16 of 16 comparisons. All the judges came from one model family. The study also found that detectors still flagged most of the output.
+- In a [community blind comparison](https://github.com/blader/humanizer/issues/229) of upstream Humanizer on English text, AI judges preferred an earlier rewrite to the original in 16 of 16 comparisons. All the judges came from one model family. The study also found that detectors still flagged most of the output.
+- Nobody has measured the Vietnamese rules in this repo. They come from the two Vietnamese projects, and this repo has not run their benchmarks.
+- The gateway prompts are condensed from the full material. Whether they improve real model output is untested here. The Vietnamese ones use about twice the tokens of an English prompt with the same word count; that is an estimate.
+- Tools that detect the language from letters can miss Vietnamese typed without accents.
+- Humanizer edits for human readers. It doesn't aim to bypass AI detectors, and it won't promise to.
 
-Humanizer edits English and Vietnamese prose for human readers. It doesn't aim to bypass AI detectors.
+## Change it
+
+```bash
+python3 scripts/validate-package.py
+npx --yes skills@1.5.20 add . --list
+```
+
+- After editing the root `SKILL.md`, run `cp SKILL.md skills/humanizer/SKILL.md`.
+- Keep `SKILL.md` and this README in sync: the validator checks the 26 pattern names, the version and the word count.
+- Do not edit files under `vi/`. Copy changes from the source project, and record them in [NOTICE.md](NOTICE.md).
+- Each vendored `SKILL.md` is named `CORE.md` so the repo keeps one skill entry point.
+- [tests/edits.md](tests/edits.md) lists manual checks. Run them on the current and the proposed skill before changing a rule.
+- Read [AGENTS.md](AGENTS.md) before a larger change.
 
 ## Sources
 
-- [blader/humanizer](https://github.com/blader/humanizer), the English skill this fork builds on.
-- [anhnx000/viet-nhu-nguoi](https://github.com/anhnx000/viet-nhu-nguoi) and [longhang2004/vietnamese-humanizer](https://github.com/longhang2004/vietnamese-humanizer), the Vietnamese sources.
+- [blader/humanizer](https://github.com/blader/humanizer), the English skill this repo builds on.
+- [anhnx000/viet-nhu-nguoi](https://github.com/anhnx000/viet-nhu-nguoi) and [longhang2004/vietnamese-humanizer](https://github.com/longhang2004/vietnamese-humanizer), the Vietnamese projects.
 - [Wikipedia’s Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), maintained by [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup).
 - [El Attar et al.](https://arxiv.org/abs/2606.04177) studied which signals vary by model and subject.
 - [Rallapalli et al.](https://aclanthology.org/2026.findings-emnlp.1375/) compared style across eight genres and eleven models.
@@ -292,4 +331,4 @@ Humanizer edits English and Vietnamese prose for human readers. It doesn't aim t
 
 ## License
 
-[MIT](LICENSE). Vietnamese material keeps its own MIT licenses; see [NOTICE.md](NOTICE.md).
+[MIT](LICENSE). The Vietnamese projects keep their own MIT licenses; see [NOTICE.md](NOTICE.md).
