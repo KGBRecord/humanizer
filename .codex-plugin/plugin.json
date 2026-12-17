@@ -6,8 +6,8 @@
     "name": "blader",
     "url": "https://github.com/blader"
   },
-  "homepage": "https://github.com/blader/humanizer",
-  "repository": "https://github.com/blader/humanizer",
+  "homepage": "https://github.com/KGBRecord/humanizer",
+  "repository": "https://github.com/KGBRecord/humanizer",
   "license": "MIT",
   "keywords": ["writing", "editing", "humanize", "prose", "style"],
   "skills": "./",
@@ -17,7 +17,7 @@
     "longDescription": "Humanizer rewrites AI-sounding prose so it reads like a person wrote it, without changing the facts. It targets the strongest Wikipedia signs of AI writing — not-X-but-Y contrasts, one-line closers, staged openers, forced triads, inflated claims, and chat residue — and works as an agent skill via /humanizer.",
     "category": "Productivity",
     "developerName": "blader",
-    "websiteUrl": "https://github.com/blader/humanizer",
+    "websiteUrl": "https://github.com/KGBRecord/humanizer",
     "logo": "./.codex-plugin/logo.png",
     "defaultPrompt": [
       "Use $humanizer to rewrite this text in my voice without changing its facts.",
