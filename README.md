@@ -2,14 +2,12 @@
 
 **Make AI writing sound like you.** An editing skill for English and Vietnamese prose.
 
-[![Sponsored by cfo.ai. Meet Ari, your AI finance team. Try it free.](assets/cfo-ai.svg)](https://cfo.ai/?utm_source=github&utm_medium=sponsorship&utm_campaign=humanizer)
-
-[![GitHub stars](https://img.shields.io/github/stars/blader/humanizer?style=flat)](https://github.com/blader/humanizer/stargazers) [![skills.sh installs](https://skills.sh/b/blader/humanizer)](https://skills.sh/blader/humanizer)
+> **Fork.** This is the [KGBRecord](https://github.com/KGBRecord/humanizer) fork of [blader/humanizer](https://github.com/blader/humanizer). It adds Vietnamese ([details](#vietnamese)). English behavior is upstream's. [![Upstream stars](https://img.shields.io/github/stars/blader/humanizer?style=flat&label=upstream%20stars)](https://github.com/blader/humanizer)
 
 ![Before: 🚀 We’re thrilled to unveil Undo Send! It’s not just a 10-second safety net. It’s a game-changer that empowers you to send with confidence. After: I kept sending emails that said “see attached” with nothing attached, so I built Undo Send. It gives you 10 seconds to take an email back.](assets/undo-send.svg)
 
 ```bash
-npx skills add blader/humanizer
+npx skills add KGBRecord/humanizer
 ```
 
 [Claude Code](#claude-code) · [Codex](#codex) · [Cursor](#cursor) · [Claude Desktop](#claudeai-and-claude-desktop) · [More ways to install](#installation)
@@ -44,7 +42,7 @@ And sometimes the original says it best.
 
 > I’m glad we moved. I still miss the stupid radiator.
 
-Humanizer checks [26 writing patterns](#the-26-patterns) drawn from Wikipedia’s [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) and real edits. [Star Humanizer](https://github.com/blader/humanizer) to keep the examples handy.
+Humanizer checks [26 writing patterns](#the-26-patterns) drawn from Wikipedia’s [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) and real edits. [Star the original Humanizer](https://github.com/blader/humanizer) to keep the examples handy.
 
 ## Match your voice
 
@@ -85,23 +83,56 @@ The sample guides rhythm, punctuation and word choice. The draft supplies the st
 
 You can also use `/humanizer` in clients that support skill shortcuts. When editing files, Humanizer reads each one in full, preserves code, data, metadata and link targets, and reports how much it covered.
 
-Humanizer can add a specific fact even when it’s absent from your draft. Check new details before you publish. If you need a strict copyedit, ask it to use only the facts you supplied.
+In English, Humanizer can add a specific fact even when it’s absent from your draft. Check new details before you publish. If you need a strict copyedit, ask it to use only the facts you supplied. In Vietnamese it never adds facts.
+
+## Vietnamese
+
+Ask in Vietnamese or paste Vietnamese text. Humanizer then follows the Vietnamese section of [SKILL.md](SKILL.md) and the pack in [vi/](vi/README.md). The commands in [Usage](#usage) work the same way.
+
+| Draft | Rewrite |
+|---|---|
+| Đây không chỉ là một bản cập nhật, mà là một cuộc cách mạng trong cách đội ngũ làm việc. | Bản cập nhật này đổi cách đội duyệt code: review giờ chạy song song thay vì tuần tự. |
+| Câu hỏi rất hay! Dưới đây là tổng quan về Cách mạng Pháp. Cách mạng bắt đầu năm 1789 khi khủng hoảng tài chính và thiếu lương thực gây bất ổn. Hy vọng điều này hữu ích! | Cách mạng Pháp bắt đầu năm 1789 khi khủng hoảng tài chính và thiếu lương thực gây bất ổn. |
+| Việc áp dụng AI một cách hiệu quả giúp cho việc quản lý dự án trở nên dễ dàng hơn. | Dùng AI đúng chỗ thì quản lý dự án dễ hơn. |
+| Nhóm sẽ tiến hành thực hiện việc rà soát tài liệu nhằm mục đích đưa ra sự hỗ trợ cho khách hàng. | Nhóm sẽ rà tài liệu để hỗ trợ khách hàng. |
+
+The pairs come from [viet-nhu-nguoi](https://github.com/anhnx000/viet-nhu-nguoi), which is where the Vietnamese patterns start.
+
+What is different from English:
+
+- It never adds a fact, example or feeling you did not give. Names, numbers, dates, negations and hedges stay (`có thể` stays `có thể`).
+- It keeps one pair of address terms from start to end and does not add `ạ`, `nhé` or `nha`.
+- It cuts chatbot wrappers, staged openers, fake contrasts and translationese. It leaves a casual message alone when it already reads well.
+- Vietnamese has 68 patterns, not 26. [vi/README.md](vi/README.md) maps the English ones to them and says which file to open for each kind of request.
+
+What is in this fork:
+
+- [viet-nhu-nguoi](https://github.com/anhnx000/viet-nhu-nguoi): 68 patterns, a scanner (`scan.py`) and a fact check (`check_facts.py`).
+- [vietnamese-humanizer](https://github.com/longhang2004/vietnamese-humanizer): one guide per kind of writing, preservation rules and a pattern catalog.
+- [prompts/](prompts/README.md): short English and Vietnamese system prompts for gateways that add one prompt to every request.
+- [NOTICE.md](NOTICE.md): sources, commits and licenses.
+
+Limits:
+
+- Nobody has measured the Vietnamese rules in this fork. They come from the two projects above, and this fork has not run their benchmarks.
+- Vietnamese typed without accents may not be recognized as Vietnamese by tools that detect the language.
+- The GitHub CLI install carries only the root skill. It has the Vietnamese rules from `SKILL.md` but not the `vi/` folder.
 
 ## Installation
 
 ### Claude Code
 
 ```text
-/plugin marketplace add blader/humanizer
+/plugin marketplace add KGBRecord/humanizer
 /plugin install humanizer@humanizer
 ```
 
-The plugin requires Claude Code 2.1.142 or newer. On older versions, run `npx skills add blader/humanizer --global --agent claude-code`.
+The plugin requires Claude Code 2.1.142 or newer. On older versions, run `npx skills add KGBRecord/humanizer --global --agent claude-code`.
 
 ### Codex
 
 ```bash
-npx skills add blader/humanizer --global --agent codex
+npx skills add KGBRecord/humanizer --global --agent codex
 ```
 
 ### Install as an agent plugin
@@ -109,41 +140,41 @@ npx skills add blader/humanizer --global --agent codex
 For the Codex marketplace, use these commands instead of the standalone skill install.
 
 ```bash
-codex plugin marketplace add blader/humanizer
+codex plugin marketplace add KGBRecord/humanizer
 codex plugin add humanizer@humanizer
 ```
 
 ### Cursor
 
 ```bash
-npx skills add blader/humanizer --global --agent cursor
+npx skills add KGBRecord/humanizer --global --agent cursor
 ```
 
 ### GitHub CLI
 
 ```bash
-gh skill preview blader/humanizer humanizer
-gh skill install blader/humanizer humanizer
+gh skill preview KGBRecord/humanizer humanizer
+gh skill install KGBRecord/humanizer humanizer
 ```
 
-GitHub CLI uses the latest release by default. Add `--scope user` to install across projects.
+This fork has no tagged releases, so GitHub CLI installs the default branch. Pin a tag or commit with `--pin`. Add `--scope user` to install across projects.
 
 ### pi
 
 ```bash
-pi install git:github.com/blader/humanizer
+pi install git:github.com/KGBRecord/humanizer
 ```
 
 Add `-l` for the current project. Run `pi update --extensions` for updates.
 
 ### Claude.ai and Claude Desktop
 
-[Download the ZIP](https://github.com/blader/humanizer/archive/refs/heads/main.zip) or choose **Code → Download ZIP**. Upload it as a skill in Settings.
+[Download the ZIP](https://github.com/KGBRecord/humanizer/archive/refs/heads/main.zip) or choose **Code → Download ZIP**. Upload it as a skill in Settings.
 
 ### Other agents
 
 ```bash
-npx skills add blader/humanizer --global --agent '*'
+npx skills add KGBRecord/humanizer --global --agent '*'
 ```
 
 This installs Humanizer for every agent the Skills CLI supports, including Gemini CLI, GitHub Copilot and Windsurf. Omit `--global` to install in the current project. You can also copy [SKILL.md](SKILL.md) into your agent’s skill folder.
@@ -241,23 +272,9 @@ The first five are good places to start. A single word or punctuation mark tells
 
 </details>
 
-## Vietnamese
-
-This fork edits Vietnamese too. Ask in Vietnamese or paste Vietnamese text. The skill then follows the Vietnamese section of [SKILL.md](SKILL.md) and the material in [vi/](vi/README.md).
-
-- The Vietnamese pack joins two projects: [viet-nhu-nguoi](https://github.com/anhnx000/viet-nhu-nguoi) (68 patterns, a scanner and a fact check) and [vietnamese-humanizer](https://github.com/longhang2004/vietnamese-humanizer) (registers, preservation rules and a pattern catalog). See [NOTICE.md](NOTICE.md).
-- Vietnamese is stricter than English about facts. The skill never adds a fact, example or feeling you did not give.
-- [prompts/](prompts/README.md) holds short English and Vietnamese system prompts for gateways that inject one prompt into every request.
-
-```bash
-npx skills add KGBRecord/humanizer
-```
-
-The GitHub CLI install carries only the root skill, so it has the Vietnamese rules from `SKILL.md` but not the `vi/` folder.
-
 ## Evidence and limits
 
-In a [community blind comparison](https://github.com/blader/humanizer/issues/229), AI judges preferred an earlier Humanizer rewrite to the original in 16 of 16 comparisons. All the judges came from one model family. The study also found that detectors still flagged most of the output.
+In a [community blind comparison](https://github.com/blader/humanizer/issues/229) of upstream Humanizer on English text, AI judges preferred an earlier rewrite to the original in 16 of 16 comparisons. All the judges came from one model family. The study also found that detectors still flagged most of the output.
 
 Humanizer edits English and Vietnamese prose for human readers. It doesn't aim to bypass AI detectors.
 
