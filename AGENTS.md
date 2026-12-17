@@ -19,6 +19,8 @@ Keep the skill portable. Do not write instructions that limit it to one or two a
 - `.cursor-plugin/plugin.json` describes the Cursor plugin. Omit a `skills` path so Cursor loads the root `SKILL.md`.
 - `package.json` makes the repo a pi package. Its `pi.skills` entry points at the repo root so pi loads the root `SKILL.md`. Do not add a `version` field; pi installs from git.
 - `agents/openai.yaml` holds the display name, short description, and default prompt for OpenAI-compatible agents.
+- `vi/` is the Vietnamese pack: two vendored upstream skills (`vi/viet-nhu-nguoi/`, `vi/humanizer-vi/`) plus `vi/README.md`, which routes requests, maps patterns and settles conflicts. Do not edit vendored files here. Each upstream `SKILL.md` is named `CORE.md` so the repo keeps one skill entry point. `NOTICE.md` lists sources, commits and licenses.
+- `prompts/` holds the short English and Vietnamese system prompts for gateways. Keep each at 500 words or fewer. The Vietnamese ones must never tell the model to add facts.
 - `scripts/validate-package.py` checks package files and shared values. [Editing checks](tests/edits.md) cover behavior.
 
 ## Rules for changes

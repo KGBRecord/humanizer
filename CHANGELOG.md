@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.1.0
+
+- Added Vietnamese. The root `SKILL.md` has a Vietnamese section with rules that differ from English. It never adds facts, keeps one pair of address terms, and cuts chatbot wrappers, staged openers, fake contrasts and translationese.
+- Added the `vi/` pack. It joins [viet-nhu-nguoi](https://github.com/anhnx000/viet-nhu-nguoi) (68 patterns, scanner, fact check) and [vietnamese-humanizer](https://github.com/longhang2004/vietnamese-humanizer) (registers, preservation rules, pattern catalog). Each upstream `SKILL.md` is renamed `CORE.md`. `vi/README.md` says which file to open, maps the 26 English patterns to the Vietnamese ones and settles where the sources disagree.
+- Added `prompts/` with short English and Vietnamese system prompts, each at most 500 words, for gateways that inject one prompt per request.
+- Added `NOTICE.md` with the sources, commits and licenses.
+- `scripts/validate-package.py` now checks the Vietnamese files and the prompt length.
+
 ## 5.0.0
 
 - Pasted text now returns just the finished rewrite. Ask to see the edits for a short explanation, or request a review for feedback without edits.
